@@ -106,19 +106,17 @@ export default function LargeScaleCoursePage({ location }) {
               ออกแบบระบบบน Incremental design ได้ รู้ว่าอะไรต้องถูกแต่แรก
               อะไรที่เป็นประเด็นเติมทีหลัง ทั้ง Read heavy, write heavy
             </li>
-            <li>
-              ใช้ Message queue เป็น ใช้แก้ปัญหาที่เหมาะสม ไม่ใช้ฟุ่มเฟือยเกินไป
-            </li>
+            <li>เข้าใจและเลือกใช้ Message queue ได้เหมาะกับจุดประสงค์</li>
           </ul>
         </section>
 
         <section>
           <h2>วันเวลาเรียน</h2>
           <p>
-            <strong>รอบที่ 1: วันที่ 29-30 สิงหาคม 2026 เวลา 9.00-17.30</strong>
+            <strong>รอบที่ 3: วันที่ 23-24 มกราคม 2027 เวลา 9.00-17.30</strong>
           </p>
           <p>
-            สถานที่:{" "}
+            สถานที่:
             <a
               href="https://maps.app.goo.gl/owLr4YMri4Faghry6"
               target="_blank"
@@ -128,6 +126,7 @@ export default function LargeScaleCoursePage({ location }) {
             </a>{" "}
             ใกล้บริเวณ BTS สนามเป้า
           </p>
+          <p>หมายเหตุ: สถานที่อาจมีการเปลี่ยนแปลงได้</p>
           <p>รับผู้เรียนทั้งหมดจำนวน 24 คน</p>
           <p>ราคา: 10,000 บาท</p>
           <p>Early bird ที่จองล่วงหน้า 9,000 บาทภายในวันที่ 5 สิงหาคม 2026</p>
