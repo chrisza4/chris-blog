@@ -161,15 +161,14 @@ export default function LargeScaleCoursePage({ location }) {
               เขียนยังไงให้ทำงานถูก ไม่เจอบั๊กแปลกๆ เวลาสเกล
             </li>
             <li>
-              CAP Theorem and Scaling model: เข้าใจข้อจำกัดพื้นฐานในการสเกล
+              Event-driven design: ไขข้อข้องใจว่าทำไมคนทำ Large scale ชอบทำ
+              Event ทั้งๆ ที่เปลืองแล้ว Trade-offs เลือกใช้มันอยู่ตรงไหน
             </li>
             <li>Scaling Read and Scaling write จากหลักคิดพื้นฐาน</li>
+            <li>Cache design หลักคิดในการออกแบบ Cache</li>
+            <li>Data sync design การออกแบบระบบ Data sync ในสเกลใหญ่</li>
+            <li>Sharding & Partitioning</li>
             <li>Message queue and buffering จากหลักคิดพื้นฐาน</li>
-            <li>
-              Minimal and incremental design principle วิธีการค่อยๆ
-              ออกแบบไปทีละเปราะ
-              ออกแบบเท่าที่จำเป็นแต่ก็ไม่ต้องรื้อใหม่เวลาต้องเพิ่มเติม
-            </li>
           </ol>
         </section>
 
