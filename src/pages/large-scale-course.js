@@ -5,6 +5,7 @@ import CourseFAQ from "../components/course/course-faq"
 import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
 import titleImage from "../components/course/title-image.png"
+import reviewImage from "../../content/assets/reviews/ls.png"
 
 const programId = 4
 const title = "Designing large scale system: The fundamentals"
@@ -203,6 +204,17 @@ export default function LargeScaleCoursePage({ location }) {
             Diagram และผมเชื่อว่าการเรียนให้เข้าใจ ต้องสามารถเล่นนกับเนื้อหาได้
             ไม่ใช่จำอย่างเดียว
           </p>
+        </section>
+
+        <section>
+          <h2>Some review &amp; Testimonial</h2>
+          <div className={styles.reviewGallery}>
+            <img
+              src={reviewImage}
+              alt="Large scale course review"
+              className={styles.reviewImage}
+            />
+          </div>
         </section>
 
         <CourseFAQ />
