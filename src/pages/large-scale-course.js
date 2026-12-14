@@ -129,7 +129,6 @@ export default function LargeScaleCoursePage({ location }) {
           <p>หมายเหตุ: สถานที่อาจมีการเปลี่ยนแปลงได้</p>
           <p>รับผู้เรียนทั้งหมดจำนวน 24 คน</p>
           <p>ราคา: 10,000 บาท</p>
-          <p>Early bird ที่จองล่วงหน้า 9,000 บาทภายในวันที่ 5 สิงหาคม 2026</p>
         </section>
 
         <section>
