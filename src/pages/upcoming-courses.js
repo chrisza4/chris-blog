@@ -41,8 +41,6 @@ export default function UpcomingCourses({ location }) {
                     <td>{round.number}</td>
                     <td>
                       {round.date} {scheduleYear}
-                      <br />
-                      {round.time}
                     </td>
                     <td>{round.status || "ไม่ระบุ"}</td>
                   </tr>

@@ -7,7 +7,7 @@ export const courses = {
     rounds: [
       {
         number: 3,
-        date: "16-17 มกราคม",
+        date: "23-24 มกราคม",
         time: "9.00-17.30",
         status: "เต็มแล้ว",
       },
