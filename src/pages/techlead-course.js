@@ -77,7 +77,7 @@ export default function TechLeadCoursePage({ location }) {
   return (
     <Layout location={location} title="Tech Leadership Course">
       <SEO
-        title="Tech leadership: Building culture 101"
+        title="Tech Leadership: Culture Building 101"
         description="เข้าใจพื้นฐานของการออกแบบและสร้าง Culture ในทีม ไม่ว่าจะชอบ Culture แบบไหนก็ตาม"
       />
       <div className={styles.coursePage}>
@@ -89,7 +89,7 @@ export default function TechLeadCoursePage({ location }) {
         >
           <div className={styles.container}>
             <h1 className={styles.heading}>
-              Tech leadership: Building culture 101
+              Tech Leadership: Culture Building 101
             </h1>
             <h2 className={styles.subheading}>
               เข้าใจพื้นฐานของการออกแบบและสร้าง Culture ในทีม ไม่ว่าจะชอบ

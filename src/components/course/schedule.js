@@ -20,7 +20,7 @@ export const courses = {
     ],
   },
   techLead: {
-    title: "Tech Leadership: Culture Building",
+    title: "Tech Leadership: Culture Building 101",
     path: "/techlead-course",
     rounds: [
       {
