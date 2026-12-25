@@ -23,7 +23,7 @@ const Layout = ({ location, title, children }) => {
 
   return (
     <>
-      <NavBar />
+      <NavBar pathname={location.pathname.slice(__PATH_PREFIX__.length)} />
       <div className="global-wrapper" data-is-root-path={isRootPath}>
         <header className="global-header">{header}</header>
         <main>{children}</main>

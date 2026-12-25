@@ -1,6 +1,7 @@
 import React from "react"
 
 import * as styles from "../components/course/course.module.css"
+import { courses, formatRound } from "../components/course/schedule"
 import CourseFAQ from "../components/course/course-faq"
 import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
@@ -113,14 +114,11 @@ export default function LargeScaleCoursePage({ location }) {
 
         <section>
           <h2>วันเวลาเรียน</h2>
-          <p>
-            <strong>รอบที่ 3: วันที่ 16-17 มกราคม 2027 เวลา 9.00-17.30</strong>
-          </p>
-          <p>
-            <strong>
-              รอบที่ 4: วันที่ 6-7 มีนาคม 2027 เวลา 9.00-17.30 [รอเปิดรับสมัคร]
-            </strong>
-          </p>
+          {courses.largeScale.rounds.map(round => (
+            <p key={round.number}>
+              <strong>{formatRound(round)}</strong>
+            </p>
+          ))}
           <p>
             สถานที่:
             <a

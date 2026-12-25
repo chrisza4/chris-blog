@@ -1,6 +1,7 @@
 import React from "react"
 
 import * as styles from "../components/course/course.module.css"
+import { courses, formatRound } from "../components/course/schedule"
 import CourseFAQ from "../components/course/course-faq"
 import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
@@ -240,11 +241,11 @@ export default function CoursePage({ location }) {
 
         <section>
           <h2>เวลาเรียน</h2>
-          <p>
-            <strong>
-              รอบที่ 10: วันที่ 29-30 พฤษภาคม 2027 เวลา 9.00-18.00 [รอเปิดรับสมัคร]
-            </strong>
-          </p>
+          {courses.humanistic.rounds.map(round => (
+            <p key={round.number}>
+              <strong>{formatRound(round)}</strong>
+            </p>
+          ))}
           <p>
             สถานที่:{" "}
             <a

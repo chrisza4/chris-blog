@@ -2,6 +2,30 @@
   text-decoration: none;
 }
 
+/* ---- Upcoming course schedule ---- */
+
+.scheduleScroll {
+  overflow-x: auto;
+  margin-bottom: var(--spacing-8);
+}
+
+.scheduleTable {
+  min-width: 32rem;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.scheduleTable th,
+.scheduleTable td {
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--color-accent);
+  vertical-align: top;
+}
+
+.scheduleTable a {
+  text-decoration: underline;
+}
+
 /* ---- Markdown article content ---- */
 
 .courseContent {

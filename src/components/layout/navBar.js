@@ -1,100 +1,183 @@
-import React, { useState } from "react"
-import { StyledDiv, StyledUl, StyledLi } from "../tools/styled"
+import React, { useEffect, useRef, useState } from "react"
 import { Link } from "gatsby"
 import * as styles from "./navBar.module.css"
 import WebRing from "../webRing"
-import useIsMobile from "../../hooks/useIsMobile"
-import { AnimatePresence, motion } from "framer-motion"
-import Hamburgur from "hamburger-react"
 
-const NavBarPlaceHolder = StyledDiv({ className: styles.navBar })
-const NavBarMenu = StyledUl({ className: styles.navBarMenus })
-const NavBarMenuItemPlaceHolder = StyledLi({ className: styles.navBarMenu })
-const NavBarMenuLink = ({ to, children }) => (
-  <NavBarMenuItemPlaceHolder>
+const primaryLinks = [
+  { to: "/", title: "Home" },
+  { to: "/enneagram", title: "Enneagram" },
+]
+
+const courseLinks = [
+  { to: "/course", title: "Humanistic Architecture" },
+  { to: "/techlead-course", title: "Tech Leadership" },
+  { to: "/large-scale-course", title: "Design Large Scale System" },
+  { to: "/upcoming-courses", title: "Upcoming Courses" },
+  { to: "/otherCourses", title: "Other Courses" },
+]
+
+function NavLink({ to, children, onClick }) {
+  return (
     <Link
       activeClassName={styles.navBarLinkActive}
       className={styles.navBarLink}
       to={to}
+      onClick={onClick}
     >
       {children}
     </Link>
-  </NavBarMenuItemPlaceHolder>
-)
-
-const BurgerMenu = ({ children }) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className={styles.shadow}
-    >
-      {children}
-    </motion.div>
   )
 }
-const BurgerMenuBackground = StyledDiv({ className: styles.burgerMenu })
-const BurgerMenuItem = StyledDiv({ className: styles.burgerMenuItem })
-const BurgerMenuOverlay = StyledDiv({ className: styles.overlay })
 
-const menus = [
-  { to: "/", title: "Home" },
-  { to: "/enneagram", title: "Enneagram" },
-  { to: "/course", title: "Humanistic Architecture Course" },
-  { to: "/techlead-course", title: "Tech Leadership Course" },
-  { to: "/large-scale-course", title: "Design Large Scale System Course" },
-  { to: "/otherCourses", title: "Other Courses" },
-  { to: "/talks", title: "Talks" },
-]
+function CoursesMenu({ mobile = false, courseActive, onNavigate }) {
+  const menu = useRef(null)
 
-function HamburgerMenu() {
-  const [isOpen, setIsOpen] = useState(false)
+  useEffect(() => {
+    if (mobile) return
+    const closeOutside = event => {
+      if (!menu.current.contains(event.target)) menu.current.open = false
+    }
+    document.addEventListener("pointerdown", closeOutside)
+    return () => document.removeEventListener("pointerdown", closeOutside)
+  }, [mobile])
+
   return (
-    <div onClick={() => setIsOpen(!isOpen)}>
-      <Hamburgur toggled={isOpen} />
+    <details
+      ref={menu}
+      className={styles.coursesMenu}
+      open={mobile && courseActive}
+      onBlur={event => {
+        if (!mobile && !event.currentTarget.contains(event.relatedTarget)) {
+          event.currentTarget.open = false
+        }
+      }}
+      onKeyDown={event => {
+        if (event.key !== "Escape" || !menu.current.open) return
+        event.stopPropagation()
+        menu.current.open = false
+        menu.current.querySelector("summary").focus()
+      }}
+    >
+      <summary
+        className={`${styles.navBarLink} ${
+          courseActive ? styles.navBarLinkActive : ""
+        }`}
+      >
+        Courses
+      </summary>
+      <ul className={styles.courseLinks}>
+        {courseLinks.map(({ to, title }) => (
+          <li key={to}>
+            <NavLink
+              to={to}
+              onClick={() => {
+                menu.current.open = false
+                if (onNavigate) onNavigate()
+              }}
+            >
+              {title}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+function NavigationLinks({ mobile, courseActive, onNavigate }) {
+  return (
+    <>
+      {primaryLinks.map(({ to, title }) => (
+        <li key={to}>
+          <NavLink to={to} onClick={onNavigate}>
+            {title}
+          </NavLink>
+        </li>
+      ))}
+      <li>
+        <CoursesMenu
+          mobile={mobile}
+          courseActive={courseActive}
+          onNavigate={onNavigate}
+        />
+      </li>
+      <li>
+        <NavLink to="/talks" onClick={onNavigate}>
+          Talks
+        </NavLink>
+      </li>
+    </>
+  )
+}
+
+function HamburgerMenu({ courseActive }) {
+  const [isOpen, setIsOpen] = useState(false)
+  const toggle = useRef(null)
+  const close = () => setIsOpen(false)
+
+  return (
+    <div
+      className={styles.mobileNav}
+      onKeyDown={event => {
+        if (event.key === "Escape" && isOpen) {
+          close()
+          toggle.current.focus()
+        }
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        className={styles.menuToggle}
+        aria-label={isOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setIsOpen(open => !open)}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d={isOpen ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"}
+            stroke="currentColor"
+            strokeWidth="2"
+          />
+        </svg>
+      </button>
       {isOpen && (
-        <AnimatePresence>
-          <BurgerMenu>
-            <BurgerMenuBackground>
-              {menus.map(m => (
-                <BurgerMenuItem key={m.to}>
-                  <NavBarMenuLink to={m.to}>{m.title}</NavBarMenuLink>
-                </BurgerMenuItem>
-              ))}
-            </BurgerMenuBackground>
-            <BurgerMenuOverlay />
-          </BurgerMenu>
-        </AnimatePresence>
+        <div className={styles.overlay} onClick={close} aria-hidden="true" />
       )}
+      <div
+        id="mobile-navigation"
+        className={styles.mobilePanel}
+        hidden={!isOpen}
+      >
+        {isOpen && (
+          <ul className={styles.navBarMenus}>
+            <NavigationLinks
+              mobile
+              courseActive={courseActive}
+              onNavigate={close}
+            />
+          </ul>
+        )}
+      </div>
     </div>
   )
 }
 
-export default function NavBar() {
-  const isMobile = useIsMobile()
-  if (isMobile) {
-    return (
-      <NavBarPlaceHolder>
-        <div className={styles.navBarMenu}>
-          <HamburgerMenu />
-        </div>
-      </NavBarPlaceHolder>
-    )
-  }
+export default function NavBar({ pathname }) {
+  const courseActive = courseLinks.some(
+    ({ to }) => pathname.replace(/\/$/, "") === to
+  )
+
   return (
-    <NavBarPlaceHolder>
-      <NavBarMenu>
-        {menus.map(m => (
-          <NavBarMenuLink to={m.to} key={m.to}>
-            {m.title}
-          </NavBarMenuLink>
-        ))}
-        <NavBarMenuItemPlaceHolder>
+    <nav className={styles.navBar} aria-label="Main navigation">
+      <ul className={`${styles.navBarMenus} ${styles.desktopNav}`}>
+        <NavigationLinks courseActive={courseActive} />
+        <li>
           <WebRing />
-        </NavBarMenuItemPlaceHolder>
-      </NavBarMenu>
-    </NavBarPlaceHolder>
+        </li>
+      </ul>
+      <HamburgerMenu key={pathname} courseActive={courseActive} />
+    </nav>
   )
 }

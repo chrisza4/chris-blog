@@ -1,6 +1,7 @@
 import React from "react"
 
 import * as styles from "../components/course/course.module.css"
+import { courses, formatRound } from "../components/course/schedule"
 import CourseFAQ from "../components/course/course-faq"
 import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
@@ -191,12 +192,11 @@ export default function TechLeadCoursePage({ location }) {
 
         <section>
           <h2>เวลาเรียน</h2>
-          <p>
-            <strong>
-              รอบที่ 8: วันที่ 24-25 เมษายน 2027 เวลา 9.00-17.00
-              [รอเปิดรับสมัคร]
-            </strong>
-          </p>
+          {courses.techLead.rounds.map(round => (
+            <p key={round.number}>
+              <strong>{formatRound(round)}</strong>
+            </p>
+          ))}
           <p>
             สถานที่:
             <a
