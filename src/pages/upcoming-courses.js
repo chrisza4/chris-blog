@@ -7,7 +7,7 @@ import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
 
 const title = `Upcoming Courses ${scheduleYear}`
-const description = `กำหนดการคอร์สเรียนปี ${scheduleYear} พร้อมลิงก์ไปยังรายละเอียดและข้อมูลการสมัครของแต่ละคอร์ส`
+const description = `กำหนดการคอร์สปี ${scheduleYear}`
 
 export default function UpcomingCourses({ location }) {
   return (
@@ -27,7 +27,7 @@ export default function UpcomingCourses({ location }) {
               <tr>
                 <th scope="col">คอร์ส</th>
                 <th scope="col">รอบที่</th>
-                <th scope="col">วันและเวลาเรียน</th>
+                <th scope="col">เรียนวันที่</th>
                 <th scope="col">สถานะการสมัคร</th>
               </tr>
             </thead>
