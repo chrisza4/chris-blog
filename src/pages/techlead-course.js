@@ -10,6 +10,7 @@ import review1 from "../../content/assets/reviews/tl2.png"
 import review2 from "../../content/assets/reviews/tl3.png"
 import review3 from "../../content/assets/reviews/tl1.png"
 import review4 from "../../content/assets/reviews/tl4.png"
+import review5 from "../../content/assets/reviews/tl5.png"
 
 const programId = 3
 
@@ -53,6 +54,10 @@ const reviews = [
   {
     image: review4,
     url: "https://www.facebook.com/share/p/1KWYVxUixp/",
+  },
+  {
+    image: review5,
+    url: "https://www.facebook.com/share/p/1FRfSPxmZh/",
   },
 ]
 
@@ -187,7 +192,10 @@ export default function TechLeadCoursePage({ location }) {
         <section>
           <h2>เวลาเรียน</h2>
           <p>
-            <strong>รอบที่ 7: วันที่ 17-18 ตุลาคม เวลา 9.00-17.00</strong>
+            <strong>
+              รอบที่ 8: วันที่ 24-25 เมษายน 2027 เวลา 9.00-17.00
+              [รอเปิดรับสมัคร]
+            </strong>
           </p>
           <p>
             สถานที่:

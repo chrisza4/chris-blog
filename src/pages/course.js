@@ -31,7 +31,8 @@ const reviews = [
   },
   {
     label: "Review#5",
-    url: "https://knowlats.dev/posts/review-course-humanistic-software-architecture",
+    url:
+      "https://knowlats.dev/posts/review-course-humanistic-software-architecture",
   },
   {
     label: "Review#6",
@@ -240,7 +241,9 @@ export default function CoursePage({ location }) {
         <section>
           <h2>เวลาเรียน</h2>
           <p>
-            <strong>รอบที่ 9: วันที่ 28-29 มีนาคม 2026 เวลา 9.00-18.00</strong>
+            <strong>
+              รอบที่ 10: วันที่ 29-30 พฤษภาคม 2027 เวลา 9.00-18.00 [รอเปิดรับสมัคร]
+            </strong>
           </p>
           <p>
             สถานที่:{" "}

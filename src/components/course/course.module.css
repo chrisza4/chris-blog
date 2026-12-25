@@ -46,6 +46,10 @@
   margin-bottom: 1.5rem;
 }
 
+.reviewImageLink:last-child:nth-child(odd) {
+  margin-inline: auto;
+}
+
 .reviewImageLink {
   flex: 0 1 calc(50% - 0.5rem);
   display: block;
