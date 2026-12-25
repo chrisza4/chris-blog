@@ -7,7 +7,7 @@ import Layout from "../components/layout/mainLayout"
 import SEO from "../components/seo"
 
 const title = `Upcoming Courses ${scheduleYear}`
-const description = `กำหนดการคอร์สปี ${scheduleYear}`
+const description = `กำหนดการคอร์สปี ${scheduleYear} ครึ่งปีแรก`
 
 export default function UpcomingCourses({ location }) {
   return (
